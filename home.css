@@ -1,0 +1,54 @@
+/* The home page only. The cubes turn, and when they are edge-on their outline is
+   exactly the gap: --t keeps the turn and the flare of light in step. */
+:root{--u:clamp(42px,12.5vw,62px);--t:18s}
+body{background:#05040F;overflow-x:hidden}
+.hero{position:relative;height:100vh;height:100svh;min-height:560px;padding:0;overflow:hidden}
+.scene{position:absolute;inset:0;perspective:1500px;
+  background:radial-gradient(ellipse 60% 42% at 50% 39%,#15133A 0,#0A091E 55%,#05040F 100%)}
+.scene>*{position:absolute;left:50%;top:39%}
+.ring{width:210px;height:210px;margin:-105px 0 0 -105px;overflow:visible;opacity:0;
+  animation:near 30s cubic-bezier(.6,0,.95,.5) var(--d) infinite}
+.ring polygon{fill:none;stroke:#4D6BFF;stroke-width:1.2;vector-effect:non-scaling-stroke}
+@keyframes near{0%{transform:scale(.3) rotate(0);opacity:0}25%{opacity:.4}80%{opacity:.3}100%{transform:scale(6) rotate(45deg);opacity:0}}
+.gap{width:var(--u);height:calc(var(--u)*2);margin:calc(var(--u)*-1) 0 0 calc(var(--u)*-.5);background:#EDF0FF;
+  box-shadow:0 0 14px #C9D2FF,0 0 60px rgba(120,140,255,.55);animation:flare var(--t) ease-in-out infinite}
+@keyframes flare{0%,46%,86%,100%{opacity:.85;box-shadow:0 0 10px #8FA0FF,0 0 44px rgba(90,110,255,.35)}
+  58%,74%{opacity:1;box-shadow:0 0 18px 3px #FFF,0 0 90px 14px rgba(150,165,255,.75),0 0 220px 40px rgba(90,110,255,.4)}}
+.solid{width:0;height:0;transform-style:preserve-3d;animation:turn var(--t) ease-in-out infinite}
+@keyframes turn{0%{transform:rotateX(-16deg) rotateY(-36deg)}34%{transform:rotateX(12deg) rotateY(34deg)}
+  56%,76%{transform:rotateX(0) rotateY(90deg)}100%{transform:rotateX(-16deg) rotateY(324deg)}}
+.cube{position:absolute;transform-style:preserve-3d;transform:translate3d(calc(var(--u)*var(--x)),calc(var(--u)*var(--y)),0)}
+.cube i{position:absolute;width:var(--u);height:var(--u);margin:calc(var(--u)*-.5);
+  background:#05040F;border:1px solid rgba(255,179,71,.6);backface-visibility:hidden}
+.cube i:nth-child(1){transform:translateZ(calc(var(--u)*.5))}
+.cube i:nth-child(2){transform:rotateY(180deg) translateZ(calc(var(--u)*.5))}
+.cube i:nth-child(3){transform:rotateY(90deg) translateZ(calc(var(--u)*.5))}
+.cube i:nth-child(4){transform:rotateY(-90deg) translateZ(calc(var(--u)*.5))}
+.cube i:nth-child(5){transform:rotateX(90deg) translateZ(calc(var(--u)*.5))}
+.cube i:nth-child(6){transform:rotateX(-90deg) translateZ(calc(var(--u)*.5))}
+.title{position:absolute;left:0;right:0;bottom:0;padding:90px 20px 7vh;
+  background:linear-gradient(transparent,#05040F 62%)}
+.title .logo{font-size:clamp(28px,8.6vw,64px);letter-spacing:.26em;margin-left:.26em}
+.title .logo span{margin-left:-.5em}
+.tag{margin:12px 0 26px;font-size:clamp(17px,4.6vw,21px);color:var(--ink);letter-spacing:.04em}
+.title .soon{border:0;padding:0;margin:0;color:var(--soft);font-size:15px;letter-spacing:.03em}
+.story{max-width:none;padding:16vh 22px 0;text-align:center}
+.story p{margin:0 0 20vh;font-size:clamp(21px,5.6vw,32px);line-height:1.45;color:var(--ink)}
+.story p.last{margin-bottom:0;color:var(--amber-hi)}
+.glimpse{display:block;width:min(430px,92vw);height:auto;aspect-ratio:1;object-fit:cover;object-position:50% 46%;margin:-6vh auto 14vh;
+  clip-path:polygon(29.3% 0,70.7% 0,100% 29.3%,100% 70.7%,70.7% 100%,29.3% 100%,0 70.7%,0 29.3%);
+  -webkit-mask-image:radial-gradient(circle,#000 34%,transparent 70%);mask-image:radial-gradient(circle,#000 34%,transparent 70%)}
+.foot{text-align:center;margin-top:14vh}
+.foot p{border:0;padding-top:8px}
+@supports (animation-timeline:view()){
+  .story p,.glimpse{animation:appear linear both;animation-timeline:view();animation-range:entry 20% cover 42%}
+  .glimpse{animation-range:entry 15% entry 100%}
+  .story p.last{animation-range:entry 0% cover 16%}
+}
+@keyframes appear{from{opacity:0;filter:blur(7px)}to{opacity:1;filter:none}}
+@media (prefers-reduced-motion:reduce){
+  .ring,.gap,.solid,.story p,.glimpse{animation:none}
+  .solid{transform:rotateX(-16deg) rotateY(-36deg)}
+  .ring{opacity:.3}.ring:nth-child(2){transform:scale(1.7) rotate(8deg)}.ring:nth-child(3){transform:scale(2.9) rotate(16deg)}
+}
+.title p,.story p{text-wrap:balance}   /* no single words left alone on a line */

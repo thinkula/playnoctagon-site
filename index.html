@@ -3,35 +3,47 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Noctagon: a 3D puzzle game for iPhone</title>
-<meta name="description" content="Turn the shape. Match the gap. A fast 3D puzzle game for iPhone.">
+<title>Noctagon</title>
+<meta name="description" content="The only way out is through. A 3D puzzle game for iPhone.">
 <meta property="og:title" content="Noctagon">
-<meta property="og:description" content="Turn the shape. Match the gap. A fast 3D puzzle game for iPhone.">
+<meta property="og:description" content="The only way out is through.">
 <meta property="og:image" content="https://playnoctagon.com/icon.png">
 <meta property="og:url" content="https://playnoctagon.com/">
+<meta name="theme-color" content="#05040F">
 <link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/home.css">
 <link rel="icon" href="/icon.png">
 <link rel="apple-touch-icon" href="/icon.png">
 </head>
 <body>
-<header class="home">
-  <img class="icon" src="/icon.png" width="112" height="112" alt="">
-  <p class="logo">NOCTAGON<span>&trade;</span></p>
-  <h1 class="tag">Turn the shape. Match the gap.</h1>
-  <p>A fast 3D puzzle game for iPhone.</p>
-  <p class="soon">Coming soon to the App Store</p>
+<header class="hero">
+  <div class="scene" aria-hidden="true">
+    <svg class="ring" viewBox="-100 -100 200 200" style="--d:0s"><polygon points="38.3,-92.4 92.4,-38.3 92.4,38.3 38.3,92.4 -38.3,92.4 -92.4,38.3 -92.4,-38.3 -38.3,-92.4"/></svg>
+    <svg class="ring" viewBox="-100 -100 200 200" style="--d:-5s"><polygon points="38.3,-92.4 92.4,-38.3 92.4,38.3 38.3,92.4 -38.3,92.4 -92.4,38.3 -92.4,-38.3 -38.3,-92.4"/></svg>
+    <svg class="ring" viewBox="-100 -100 200 200" style="--d:-10s"><polygon points="38.3,-92.4 92.4,-38.3 92.4,38.3 38.3,92.4 -38.3,92.4 -92.4,38.3 -92.4,-38.3 -38.3,-92.4"/></svg>
+    <svg class="ring" viewBox="-100 -100 200 200" style="--d:-15s"><polygon points="38.3,-92.4 92.4,-38.3 92.4,38.3 38.3,92.4 -38.3,92.4 -92.4,38.3 -92.4,-38.3 -38.3,-92.4"/></svg>
+    <svg class="ring" viewBox="-100 -100 200 200" style="--d:-20s"><polygon points="38.3,-92.4 92.4,-38.3 92.4,38.3 38.3,92.4 -38.3,92.4 -92.4,38.3 -92.4,-38.3 -38.3,-92.4"/></svg>
+    <svg class="ring" viewBox="-100 -100 200 200" style="--d:-25s"><polygon points="38.3,-92.4 92.4,-38.3 92.4,38.3 38.3,92.4 -38.3,92.4 -92.4,38.3 -92.4,-38.3 -38.3,-92.4"/></svg>
+    <div class="gap"></div>
+    <div class="solid">
+      <div class="cube" style="--x:-0.5;--y:0.5"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="cube" style="--x:-0.5;--y:-0.5"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="cube" style="--x:0.5;--y:0.5"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+  </div>
+  <div class="title">
+    <h1 class="logo">NOCTAGON<span>&trade;</span></h1>
+    <p class="tag">The only way out is through.</p>
+    <p class="soon">A 3D puzzle game, coming soon to iPhone</p>
+  </div>
 </header>
-<main>
-  <img class="shot" src="/game.jpg" width="751" height="1463" alt="A glowing shape made of three cubes flying toward a gate with a tall, narrow opening">
-  <h2>How it plays</h2>
-  <p>Your shape flies toward an endless run of gates, and each gate has an opening of a different shape. Swipe to turn yours until its shadow fits. When the fit is perfect, the shadow turns white.</p>
-  <p>Keep surviving and your shape grows, which makes the fit trickier to spot.</p>
-  <ul>
-    <li><strong>Daily run:</strong> a new run every day, with a streak to keep</li>
-    <li><strong>Practice:</strong> learn the turns with nothing at stake</li>
-    <li><strong>Skins:</strong> earn new looks by playing, or pick some up in the shop</li>
-  </ul>
+<main class="story">
+  <p>Every gate has one opening.</p>
+  <p>Turn your shape to match it.</p>
+  <img class="glimpse" src="/game.jpg" width="751" height="1463" loading="lazy" alt="The game: glowing cubes lined up with the opening in a gate">
+  <p>The deeper you go, the faster it gets.</p>
+  <p class="last">How far can you get?</p>
 </main>
-<footer><p>&copy; 2026 Noctagon&trade;</p><nav><a href="/">Home</a><a href="/support">Support</a><a href="/privacy">Privacy</a></nav></footer>
+<footer class="foot"><nav><a href="/support">Support</a><a href="/privacy">Privacy</a></nav><p>&copy; 2026 Noctagon&trade;</p></footer>
 </body>
 </html>
